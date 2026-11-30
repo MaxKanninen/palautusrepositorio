@@ -1,5 +1,6 @@
 POINTS_TO_WIN = 4
 DEUCE_POINTS = 3
+WINNING_MARGIN = 2
 SCORE_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
 
 
@@ -34,14 +35,11 @@ class TennisGame:
 
     def _get_endgame_score(self):
         score_difference = self.player1_score - self.player2_score
+        leader = "player1" if score_difference > 0 else "player2"
 
-        if score_difference == 1:
-            return "Advantage player1"
-        if score_difference == -1:
-            return "Advantage player2"
-        if score_difference >= 2:
-            return "Win for player1"
-        return "Win for player2"
+        if abs(score_difference) >= WINNING_MARGIN:
+            return f"Win for {leader}"
+        return f"Advantage {leader}"
 
     def _get_early_game_score(self):
         player1_text = SCORE_NAMES[self.player1_score]
