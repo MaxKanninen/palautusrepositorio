@@ -12,7 +12,7 @@ class TennisGame:
         self.player2_score = 0
 
     def won_point(self, player_name):
-        if player_name == "player1":
+        if player_name == self.player1_name:
             self.player1_score += 1
         else:
             self.player2_score += 1
@@ -35,7 +35,7 @@ class TennisGame:
 
     def _get_endgame_score(self):
         score_difference = self.player1_score - self.player2_score
-        leader = "player1" if score_difference > 0 else "player2"
+        leader = self.player1_name if score_difference > 0 else self.player2_name
 
         if abs(score_difference) >= WINNING_MARGIN:
             return f"Win for {leader}"
