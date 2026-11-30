@@ -1,7 +1,7 @@
-POINTS_TO_WIN = 4
-DEUCE_POINTS = 3
+MIN_POINTS_TO_WIN = 4
+MIN_POINTS_FOR_DEUCE = 3
 WINNING_MARGIN = 2
-SCORE_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
+SCORE_NAMES = ("Love", "Fifteen", "Thirty", "Forty")
 
 
 class TennisGame:
@@ -25,13 +25,13 @@ class TennisGame:
         return self._get_early_game_score()
 
     def _is_endgame(self):
-        return (self.player1_score >= POINTS_TO_WIN
-                or self.player2_score >= POINTS_TO_WIN)
+        return (self.player1_score >= MIN_POINTS_TO_WIN
+                or self.player2_score >= MIN_POINTS_TO_WIN)
 
     def _get_tied_score(self):
-        if self.player1_score >= DEUCE_POINTS:
+        if self.player1_score >= MIN_POINTS_FOR_DEUCE:
             return "Deuce"
-        return SCORE_NAMES[self.player1_score] + "-All"
+        return f"{SCORE_NAMES[self.player1_score]}-All"
 
     def _get_endgame_score(self):
         score_difference = self.player1_score - self.player2_score
@@ -42,6 +42,5 @@ class TennisGame:
         return f"Advantage {leader}"
 
     def _get_early_game_score(self):
-        player1_text = SCORE_NAMES[self.player1_score]
-        player2_text = SCORE_NAMES[self.player2_score]
-        return player1_text + "-" + player2_text
+        return (f"{SCORE_NAMES[self.player1_score]}"
+                f"-{SCORE_NAMES[self.player2_score]}")
